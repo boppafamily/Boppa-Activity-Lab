@@ -1,0 +1,1538 @@
+﻿```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boppa Activity Lab — Zero-Prep Magic for Real-Life Families</title>
+
+
+  <!-- Google Fonts: Fredoka (friendly rounded display) & Nunito (warm legible body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,500;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'cursive', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FDF8F0',
+            paper: '#FFFDF9',
+            ink: '#3A322C',
+            muted: '#6E6259',
+            sage: '#8FB996',
+            sageDark: '#5D8A66',
+            coral: '#F2846B',
+            coralDark: '#D9644A',
+            mustard: '#F4C95D',
+            mustardDark: '#C89624',
+            sky: '#8ECAE6',
+            skyDark: '#4B96BA',
+            lavender: '#C8B6E2',
+          }
+        }
+      }
+    };
+  </script>
+
+
+  <style>
+    /* Subtle paper grain & warm jumbo-crayon aesthetic */
+    body {
+      background-color: #FDF8F0;
+      background-image:
+        radial-gradient(rgba(143, 185, 150, 0.14) 1px, transparent 0),
+        radial-gradient(rgba(242, 132, 107, 0.11) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #3A322C;
+      font-family: 'Nunito', sans-serif;
+    }
+
+
+    /* Hand-drawn / jumbo crayon border feel */
+    .crayon-card {
+      background: #FFFDF9;
+      border: 3px solid #3A322C;
+      border-radius: 26px 22px 28px 24px / 22px 26px 24px 28px;
+      box-shadow: 5px 6px 0px #3A322C;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+
+    .crayon-pill {
+      border: 2.5px solid #3A322C;
+      border-radius: 18px 15px 19px 16px / 15px 18px 16px 19px;
+      box-shadow: 2px 3px 0px #3A322C;
+      transition: all 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+
+    .crayon-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 3px 5px 0px #3A322C;
+    }
+
+
+    .crayon-pill:active {
+      transform: translateY(1px);
+      box-shadow: 1px 1px 0px #3A322C;
+    }
+
+
+    .crayon-btn {
+      border: 3px solid #3A322C;
+      border-radius: 22px 18px 24px 20px / 18px 22px 20px 24px;
+      box-shadow: 4px 5px 0px #3A322C;
+      transition: all 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+
+    .crayon-btn:hover {
+      transform: translateY(-2px) rotate(-0.4deg);
+      box-shadow: 5px 7px 0px #3A322C;
+    }
+
+
+    .crayon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 1px 2px 0px #3A322C;
+    }
+
+
+    /* Printable sheet styling */
+    .printable-frame {
+      background: #FFFFFF;
+      border: 3px dashed #3A322C;
+      border-radius: 20px;
+    }
+
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+
+    /* Print Stylesheet: Prints ONLY the clean activity worksheet on A4/Letter */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-only-sheet {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        border: 3px solid #222 !important;
+        box-shadow: none !important;
+        border-radius: 16px !important;
+        padding: 24px !important;
+        margin: 0 !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+
+  <!-- Toast Notification (replaces alert/confirm) -->
+  <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div class="bg-ink text-cream font-display text-base px-5 py-3 rounded-2xl border-2 border-mustard shadow-lg flex items-center gap-2">
+      <span id="toast-icon">✨</span>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+
+  <!-- Hidden textarea for reliable clipboard fallback -->
+  <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
+
+  <!-- Main Container -->
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
+
+
+    <!-- Header Section -->
+    <header class="no-print text-center mb-8">
+      <div class="inline-flex items-center gap-2 bg-mustard/60 border-2 border-ink px-4 py-1 rounded-full text-xs sm:text-sm font-extrabold tracking-wide uppercase mb-3">
+        <span>🖍️ Boppa Family Lab</span>
+        <span>•</span>
+        <span>100% Offline &amp; Free</span>
+      </div>
+
+
+      <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-ink tracking-tight leading-tight">
+        Boppa Activity Lab
+      </h1>
+      <p class="text-muted text-base sm:text-lg font-bold max-w-xl mx-auto mt-2">
+        Zero-prep games &amp; printable magic for real-life families — tailored to your exact patience level.
+      </p>
+
+
+      <!-- Top Quick Action Bar -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+        <button id="btn-surprise" type="button" class="crayon-btn bg-mustard hover:bg-mustard/90 text-ink font-display font-semibold text-base sm:text-lg px-5 py-3 flex items-center gap-2">
+          <span>🎲</span>
+          <span>Surprise Us!</span>
+        </button>
+
+
+        <button id="btn-no-printer" type="button" aria-pressed="false" class="crayon-btn bg-paper text-ink font-display font-semibold text-base sm:text-lg px-5 py-3 flex items-center gap-2">
+          <span id="no-printer-icon">🖨️</span>
+          <span id="no-printer-label">Printer OK (Sheets Included)</span>
+        </button>
+      </div>
+    </header>
+
+
+    <!-- Filter Dials Grid -->
+    <main class="no-print space-y-5" id="filters-section">
+
+
+      <!-- Row 1: Setting & Movement Vibe -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Where are we? -->
+        <section class="crayon-card p-5 bg-paper">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display text-xl font-bold flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-sky/50 border-2 border-ink inline-flex items-center justify-center text-sm">1</span>
+              Where are we?
+            </h2>
+          </div>
+          <div class="grid grid-cols-2 gap-3" data-filter-group="setting">
+            <button type="button" data-value="indoor" class="crayon-pill p-3.5 text-center font-extrabold text-base flex flex-col items-center justify-center gap-1">
+              <span class="text-2xl">🏠</span>
+              <span>Indoor</span>
+            </button>
+            <button type="button" data-value="outdoor" class="crayon-pill p-3.5 text-center font-extrabold text-base flex flex-col items-center justify-center gap-1">
+              <span class="text-2xl">🌳</span>
+              <span>Outdoor</span>
+            </button>
+          </div>
+        </section>
+
+
+        <!-- Movement Vibe -->
+        <section class="crayon-card p-5 bg-paper">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display text-xl font-bold flex items-center gap-2">
+              <span class="w-7 h-7 rounded-full bg-sage/50 border-2 border-ink inline-flex items-center justify-center text-sm">2</span>
+              Movement Vibe
+            </h2>
+          </div>
+          <div class="grid grid-cols-2 gap-3" data-filter-group="movement">
+            <button type="button" data-value="sat" class="crayon-pill p-3.5 text-center font-extrabold text-base flex flex-col items-center justify-center gap-1">
+              <span class="text-2xl">🛋️</span>
+              <span>Sat down</span>
+            </button>
+            <button type="button" data-value="active" class="crayon-pill p-3.5 text-center font-extrabold text-base flex flex-col items-center justify-center gap-1">
+              <span class="text-2xl">🦘</span>
+              <span>Active &amp; bouncy</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+
+      <!-- Row 2: Tiredness Levels -->
+      <section class="crayon-card p-5 bg-paper">
+        <h2 class="font-display text-xl font-bold flex items-center gap-2 mb-3">
+          <span class="w-7 h-7 rounded-full bg-mustard/60 border-2 border-ink inline-flex items-center justify-center text-sm">3</span>
+          Tiredness Levels (Kids &amp; Adults)
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" data-filter-group="tiredness">
+          <button type="button" data-value="fumes" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+            <span class="text-xl">🥨</span>
+            <span>Running on pure fumes &amp; leftover snacks</span>
+          </button>
+          <button type="button" data-value="wired_4pct" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+            <span class="text-xl">🪫</span>
+            <span>Kids wired, adult at 4% battery</span>
+          </button>
+          <button type="button" data-value="slow_mo" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+            <span class="text-xl">🦥</span>
+            <span>Everyone moving in slow motion</span>
+          </button>
+          <button type="button" data-value="wide_awake" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+            <span class="text-xl">⚡</span>
+            <span>Suspiciously wide awake</span>
+          </button>
+        </div>
+      </section>
+
+
+      <!-- Row 3: Volume Level & Harmony -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Volume Level -->
+        <section class="crayon-card p-5 bg-paper">
+          <h2 class="font-display text-xl font-bold flex items-center gap-2 mb-3">
+            <span class="w-7 h-7 rounded-full bg-coral/50 border-2 border-ink inline-flex items-center justify-center text-sm">4</span>
+            Volume Level
+          </h2>
+          <div class="grid grid-cols-1 gap-2.5" data-filter-group="volume">
+            <button type="button" data-value="whisper" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+              <span class="text-xl">🤫</span>
+              <span>Whisper-quiet (fragile adult)</span>
+            </button>
+            <button type="button" data-value="normal" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+              <span class="text-xl">💬</span>
+              <span>Normal family chatter</span>
+            </button>
+            <button type="button" data-value="kitchen" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+              <span class="text-xl">🥄</span>
+              <span>Kitchen-sink noisy</span>
+            </button>
+            <button type="button" data-value="stadium" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+              <span class="text-xl">📣</span>
+              <span>Full-blown indoor stadium</span>
+            </button>
+          </div>
+        </section>
+
+
+        <!-- How is everyone getting along? -->
+        <section class="crayon-card p-5 bg-paper">
+          <h2 class="font-display text-xl font-bold flex items-center gap-2 mb-3">
+            <span class="w-7 h-7 rounded-full bg-lavender/60 border-2 border-ink inline-flex items-center justify-center text-sm">5</span>
+            How is everyone getting along?
+          </h2>
+          <div class="grid grid-cols-1 gap-2.5" data-filter-group="harmony">
+            <button type="button" data-value="best_mates" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+              <span class="text-xl">🤝</span>
+              <span>Best mates for 5 whole minutes</span>
+            </button>
+            <button type="button" data-value="squabbles" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+              <span class="text-xl">🤨</span>
+              <span>Minor squabbles brewing</span>
+            </button>
+            <button type="button" data-value="truce" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+              <span class="text-xl">🏳️</span>
+              <span>Total truce required immediately</span>
+            </button>
+            <button type="button" data-value="dramatic" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+              <span class="text-xl">🎭</span>
+              <span>Someone is dramatic on the floor</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+
+      <!-- Row 4: Parent Interaction & Countdown Clock -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Parent Interaction -->
+        <section class="crayon-card p-5 bg-paper">
+          <h2 class="font-display text-xl font-bold flex items-center gap-2 mb-3">
+            <span class="w-7 h-7 rounded-full bg-coral/40 border-2 border-ink inline-flex items-center justify-center text-sm">6</span>
+            Parent Interaction Level
+          </h2>
+          <div class="grid grid-cols-1 gap-2.5" data-filter-group="parent">
+            <button type="button" data-value="loads" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+              <span class="text-xl">🥰</span>
+              <span>Loads — my kids are SO cute</span>
+            </button>
+            <button type="button" data-value="little" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+              <span class="text-xl">☕</span>
+              <span>A little — my kids are ok</span>
+            </button>
+            <button type="button" data-value="not_much" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+              <span class="text-xl">🫠</span>
+              <span>Not much — I'm fairly done with life</span>
+            </button>
+            <button type="button" data-value="none" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+              <span class="text-xl">🚪</span>
+              <span>None — I don't want to be anywhere near them!</span>
+            </button>
+          </div>
+        </section>
+
+
+        <!-- Countdown Clock -->
+        <section class="crayon-card p-5 bg-paper flex flex-col justify-between">
+          <div>
+            <h2 class="font-display text-xl font-bold flex items-center gap-2 mb-3">
+              <span class="w-7 h-7 rounded-full bg-sky/50 border-2 border-ink inline-flex items-center justify-center text-sm">7</span>
+              The Countdown Clock
+            </h2>
+            <p class="text-xs sm:text-sm text-muted font-bold mb-3">
+              Based on patience, next snack, length of touch paper, or time to meltdown:
+            </p>
+            <div class="grid grid-cols-1 gap-2.5" data-filter-group="duration">
+              <button type="button" data-value="5m" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+                <span class="text-xl">🧨</span>
+                <span>5 mins (short touch paper / pre-snack)</span>
+              </button>
+              <button type="button" data-value="15m" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+                <span class="text-xl">⏳</span>
+                <span>15 mins (before next meltdown)</span>
+              </button>
+              <button type="button" data-value="30m" class="crayon-pill p-3 text-left font-bold text-sm sm:text-base flex items-center gap-2.5">
+                <span class="text-xl">🌧️</span>
+                <span>30+ mins (rainy afternoon survival)</span>
+              </button>
+            </div>
+          </div>
+
+
+          <!-- Helpful hint -->
+          <div class="mt-4 pt-3 border-t-2 border-dashed border-ink/20 text-xs text-muted font-bold flex items-center gap-2">
+            <span>💡</span>
+            <span>Everything is pre-selected with smart defaults — tap below whenever you're ready!</span>
+          </div>
+        </section>
+      </div>
+
+
+      <!-- Primary Generate CTA -->
+      <div class="pt-3 pb-2 text-center">
+        <button id="btn-generate" type="button" class="crayon-btn w-full sm:w-auto bg-coral hover:bg-coral/90 text-ink font-display font-bold text-2xl sm:text-3xl px-10 py-4 inline-flex items-center justify-center gap-3">
+          <span>✨</span>
+          <span>Make Something Up!</span>
+        </button>
+      </div>
+
+
+    </main>
+
+
+    <!-- Generated Activity Output Card -->
+    <section id="result-section" class="mt-8 hidden" aria-live="polite">
+      <div id="result-card" class="crayon-card p-6 sm:p-8 bg-paper animate-pop">
+
+
+        <!-- Closest match banner (shown when exact combo wasn't a 100% hit) -->
+        <div id="match-note" class="no-print hidden mb-4 bg-mustard/40 border-2 border-ink rounded-2xl px-4 py-2.5 text-sm font-extrabold flex items-center gap-2">
+          <span>🧭</span>
+          <span id="match-note-text">Closest match for your exact chaos level:</span>
+        </div>
+
+
+        <!-- Top Result Header + Shuffle Button -->
+        <div class="no-print flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b-2 border-dashed border-ink/25">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2" id="result-badges">
+              <!-- Badges injected via JS -->
+            </div>
+            <h2 id="result-title" class="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight">
+              Activity Title
+            </h2>
+          </div>
+
+
+          <button id="btn-shuffle" type="button" class="crayon-btn bg-sage/70 hover:bg-sage text-ink font-display font-semibold text-base px-4 py-2.5 shrink-0 inline-flex items-center justify-center gap-2">
+            <span>🔀</span>
+            <span>Shuffle / Try Another</span>
+          </button>
+        </div>
+
+
+        <!-- Activity Body (Non-print instructions) -->
+        <div class="no-print grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+          <!-- Left Column: What You Need & Boppa Twist -->
+          <div class="space-y-4">
+            <div class="bg-cream border-2 border-ink rounded-2xl p-4">
+              <h3 class="font-display text-lg font-bold mb-2 flex items-center gap-1.5">
+                <span>🧺</span>
+                <span>What You Need</span>
+              </h3>
+              <ul id="result-supplies" class="space-y-1.5 text-sm font-bold text-ink/90 list-disc list-inside">
+                <!-- Supplies injected via JS -->
+              </ul>
+            </div>
+
+
+            <div class="bg-sky/25 border-2 border-ink rounded-2xl p-4">
+              <h3 class="font-display text-lg font-bold mb-1.5 flex items-center gap-1.5">
+                <span>💛</span>
+                <span>Boppa Connection Twist</span>
+              </h3>
+              <p id="result-twist" class="text-sm font-bold text-ink/90 leading-relaxed">
+                <!-- Twist injected via JS -->
+              </p>
+            </div>
+          </div>
+
+
+          <!-- Right Column: Step-by-Step Instructions -->
+          <div class="md:col-span-2 bg-cream/70 border-2 border-ink rounded-2xl p-5">
+            <h3 class="font-display text-xl font-bold mb-3 flex items-center gap-2">
+              <span>🪄</span>
+              <span>How to Play</span>
+            </h3>
+            <ol id="result-steps" class="space-y-3 text-base font-bold text-ink leading-relaxed">
+              <!-- Steps injected via JS -->
+            </ol>
+          </div>
+        </div>
+
+
+        <!-- Printable Activity Sheet Preview (Only visible if activity has a sheet) -->
+        <div id="printable-wrapper" class="hidden mt-7">
+          <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🖍️</span>
+              <h3 class="font-display text-xl font-bold">Printable Boppa Activity Sheet</h3>
+            </div>
+            <button id="btn-print-sheet" type="button" class="crayon-btn bg-mustard hover:bg-mustard/90 text-ink font-display font-semibold text-base px-4 py-2 inline-flex items-center gap-2">
+              <span>🖨️</span>
+              <span>Print This Sheet</span>
+            </button>
+          </div>
+
+
+          <!-- Actual Printable Sheet Container -->
+          <div id="print-only-sheet" class="printable-frame p-6 sm:p-8 shadow-inner">
+            <!-- Custom SVG + Worksheet HTML injected dynamically -->
+          </div>
+        </div>
+
+
+        <!-- Footer Utilities: Copy Custom AI Prompt + Back to Filters -->
+        <div class="no-print mt-7 pt-5 border-t-2 border-dashed border-ink/25 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <button id="btn-copy-prompt" type="button" class="crayon-btn bg-lavender/60 hover:bg-lavender/80 text-ink font-display font-semibold text-sm sm:text-base px-4 py-2.5 inline-flex items-center justify-center gap-2">
+            <span>📋</span>
+            <span>Copy Custom AI Prompt (for bespoke ideas)</span>
+          </button>
+
+
+          <button id="btn-back-top" type="button" class="text-sm font-extrabold text-muted hover:text-ink underline underline-offset-4 py-2 text-center">
+            ↑ Tweak filters above
+          </button>
+        </div>
+
+
+      </div>
+    </section>
+
+
+  </div>
+
+
+  <script>
+    /**
+     * BOPPA ACTIVITY LAB — Zero-Cost Smart Deck & Remix Engine
+     * All logic runs client-side with zero external API keys or running costs.
+     */
+
+
+    // 1. Human-readable labels for badges and the Copy Custom AI Prompt helper
+    const FILTER_LABELS = {
+      setting: {
+        indoor: 'Indoor 🏠',
+        outdoor: 'Outdoor 🌳'
+      },
+      movement: {
+        sat: 'Sat down 🛋️',
+        active: 'Active & bouncy 🦘'
+      },
+      tiredness: {
+        fumes: 'Running on pure fumes & leftover snacks',
+        wired_4pct: 'Kids wired, adult at 4% battery',
+        slow_mo: 'Everyone moving in slow motion',
+        wide_awake: 'Suspiciously wide awake'
+      },
+      volume: {
+        whisper: 'Whisper-quiet (fragile adult)',
+        normal: 'Normal family chatter',
+        kitchen: 'Kitchen-sink noisy',
+        stadium: 'Full-blown indoor stadium'
+      },
+      harmony: {
+        best_mates: 'Best mates for 5 whole minutes',
+        squabbles: 'Minor squabbles brewing',
+        truce: 'Total truce required immediately',
+        dramatic: 'Someone is dramatic on the floor'
+      },
+      parent: {
+        loads: 'Loads — my kids are SO cute',
+        little: 'A little — my kids are ok',
+        not_much: "Not much — I'm fairly done with life",
+        none: "None — I don't want to be anywhere near them!"
+      },
+      duration: {
+        '5m': '5 mins (short touch paper)',
+        '15m': '15 mins (before next meltdown)',
+        '30m': '30+ mins (rainy survival)'
+      }
+    };
+
+
+    // 2. Mad-Libs / Remix Slot Pools for infinite zero-cost variety
+    const REMIX_POOLS = {
+      character: [
+        'a grumpy badger in striped pyjamas',
+        'a disco-dancing toadstool',
+        'a penguin wearing oversized yellow wellies',
+        'a sleepy hedgehog who lost his favourite teaspoon',
+        'a polite dragon who only breathes tiny soap bubbles',
+        'a squirrel Mayor late for an acorn meeting',
+        'a dramatic jellyfish with a tiny umbrella'
+      ],
+      mission: [
+        'hide a stolen digestive biscuit from the Biscuit Police',
+        'build an unsinkable submarine out of soup spoons',
+        'deliver a top-secret birthday invitation to a snail',
+        'teach a goldfish how to tap-dance',
+        'protect a marshmallow castle from tickle monsters',
+        'invent a machine that folds socks automatically'
+      ],
+      secretObject: [
+        'a wooden spoon',
+        'an unmatched odd sock',
+        'a tin of baked beans',
+        'a slightly squished cushion',
+        'a plastic colander',
+        'a roll of loo paper'
+      ],
+      sillyVoice: [
+        'a posh Victorian butler',
+        'a tiny mouse who just ate a lemon',
+        'a slow-motion underwater scuba diver',
+        'a sports commentator whispering at Wimbledon',
+        'a friendly robot whose battery is running out'
+      ]
+    };
+
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+
+    function applyRemixTokens(text) {
+      return text
+        .replace(/\{character\}/g, () => pickRandom(REMIX_POOLS.character))
+        .replace(/\{mission\}/g, () => pickRandom(REMIX_POOLS.mission))
+        .replace(/\{secretObject\}/g, () => pickRandom(REMIX_POOLS.secretObject))
+        .replace(/\{sillyVoice\}/g, () => pickRandom(REMIX_POOLS.sillyVoice));
+    }
+
+
+    // 3. Curated Deck of 20 Boppa-Style Activities & Printable Sheets
+    const ACTIVITIES = [
+      {
+        id: 'impractical-woodland-house',
+        title: 'Design a Ridiculously Impractical House for {character}',
+        tags: {
+          setting: ['indoor'],
+          movement: ['sat'],
+          tiredness: ['fumes', 'wired_4pct', 'slow_mo'],
+          volume: ['whisper', 'normal'],
+          harmony: ['best_mates', 'squabbles', 'truce'],
+          parent: ['not_much', 'none', 'little'],
+          duration: ['15m', '30m']
+        },
+        printable: true,
+        supplies: ['Printed Boppa Sheet below', 'Crayons, felt-tips, or a chewed pencil'],
+        steps: [
+          'Hand over the printed blueprint sheet and announce that {character} urgently needs a new home.',
+          'Explain the one golden rule: normal bedrooms and normal doors are strictly banned. Every room needs a silly feature (a slide into the bath, a jelly trampoline, a cheese pantry).',
+          'You sit nearby with a hot drink and act strictly as the "Building Inspector" who occasionally nods and says "Ooh, very sturdy."'
+        ],
+        twist: 'Ask them to point to the cosiest spot in the house they drew where their creature goes when it feels overwhelmed or tired.',
+        buildSheetHTML: (resolvedTitle) => `
+          <div class="text-center border-b-2 border-dashed border-ink pb-4 mb-5">
+            <p class="font-display text-xs uppercase tracking-widest text-muted font-bold">Boppa World Official Architecture Dept.</p>
+            <h4 class="font-display text-2xl sm:text-3xl font-bold mt-1">${resolvedTitle}</h4>
+            <p class="text-sm font-bold text-muted mt-1">Architect Name: _______________________ &nbsp;&nbsp; Date: ______________</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+            <div class="sm:col-span-2 border-2 border-ink rounded-2xl p-3 min-h-[240px] flex flex-col justify-between bg-cream/30">
+              <span class="text-xs font-extrabold uppercase text-muted">Draw the cross-section of the house here:</span>
+              <svg viewBox="0 0 300 150" class="w-full h-36 opacity-35" fill="none" stroke="#3A322C" stroke-width="2.5" stroke-linecap="round">
+                <path d="M40 75 L150 15 L260 75" />
+                <rect x="65" y="75" width="170" height="65" rx="6" stroke-dasharray="6 6" />
+                <path d="M195 15 L195 40" />
+              </svg>
+              <span class="text-xs italic text-muted text-right">Don't forget a secret escape tunnel!</span>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-4 bg-mustard/15 flex flex-col justify-between">
+              <div>
+                <h5 class="font-display text-base font-bold mb-2">Must-Have Features:</h5>
+                <ul class="space-y-2.5 text-sm font-bold">
+                  <li>☐ A ridiculous front door</li>
+                  <li>☐ Somewhere to store snacks</li>
+                  <li>☐ A noisy alarm system</li>
+                  <li>☐ A super-cosy nap corner</li>
+                  <li>☐ One bouncy thing</li>
+                </ul>
+              </div>
+              <div class="mt-4 pt-3 border-t border-ink/30 text-xs font-bold">
+                <p>House Name:</p>
+                <p class="mt-2">_____________________</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'emergency-truce-scavenger',
+        title: 'The Emergency Truce Co-Op Scavenger Hunt',
+        tags: {
+          setting: ['indoor'],
+          movement: ['active'],
+          tiredness: ['wired_4pct', 'wide_awake'],
+          volume: ['normal', 'kitchen'],
+          harmony: ['squabbles', 'truce', 'dramatic'],
+          parent: ['not_much', 'little', 'none'],
+          duration: ['15m', '30m']
+        },
+        printable: true,
+        supplies: ['Printed Boppa Checklist (or read off your phone)', 'One laundry basket or pillowcase'],
+        steps: [
+          'Declare that everyone is now on the SAME team ("Team Boppa") racing against an imaginary clock—NOT against each other.',
+          'Kids must work together to gather all 6 items from the checklist into one pile on the rug.',
+          'Bonus rule: No running into each other, and every item must be delivered using the voice of {sillyVoice}.'
+        ],
+        twist: 'Once all 6 items are in the pile, sit together and vote on which object would make the worst hat.',
+        buildSheetHTML: () => `
+          <div class="text-center border-b-2 border-dashed border-ink pb-4 mb-5">
+            <p class="font-display text-xs uppercase tracking-widest text-muted font-bold">Team Boppa Peace Treaty Mission</p>
+            <h4 class="font-display text-2xl sm:text-3xl font-bold mt-1">The Emergency Truce Scavenger Hunt</h4>
+            <p class="text-sm font-bold text-muted mt-1">Work together to collect all 6 treasures into one pile!</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-base font-bold">
+            <div class="border-2 border-ink rounded-2xl p-3.5 flex items-center gap-3">
+              <span class="text-2xl">☐</span>
+              <span>Something softer than a cloud</span>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-3.5 flex items-center gap-3">
+              <span class="text-2xl">☐</span>
+              <span>Something smaller than your thumb</span>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-3.5 flex items-center gap-3">
+              <span class="text-2xl">☐</span>
+              <span>Something that makes a funny rattle or squeak</span>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-3.5 flex items-center gap-3">
+              <span class="text-2xl">☐</span>
+              <span>Something the colour of a banana or carrot</span>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-3.5 flex items-center gap-3">
+              <span class="text-2xl">☐</span>
+              <span>A book with an animal on the cover</span>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-3.5 flex items-center gap-3">
+              <span class="text-2xl">☐</span>
+              <span>One rogue sock looking for its twin</span>
+            </div>
+          </div>
+          <div class="mt-5 border-2 border-ink rounded-2xl p-4 bg-sage/20 text-center">
+            <p class="font-display text-lg font-bold">🎉 Mission Complete High-Five Box 🎉</p>
+            <p class="text-xs font-bold text-muted mt-1">Put your hands here together once all 6 items are safely back!</p>
+          </div>
+        `
+      },
+      {
+        id: 'finish-half-drawn-monster',
+        title: 'Finish the Half-Drawn Mystery Creature',
+        tags: {
+          setting: ['indoor'],
+          movement: ['sat'],
+          tiredness: ['fumes', 'slow_mo', 'wired_4pct'],
+          volume: ['whisper', 'normal'],
+          harmony: ['best_mates', 'dramatic', 'squabbles'],
+          parent: ['none', 'not_much', 'little'],
+          duration: ['15m', '30m']
+        },
+        printable: true,
+        supplies: ['Printed Boppa Sheet', 'Pencils, crayons, or pens'],
+        steps: [
+          'Print the half-drawn wobbly squiggle sheet below.',
+          'Challenge the kids to turn the mysterious half-finished blob into a real creature—it could be {character}, a swamp monster, or a new species of biscuit.',
+          'When they finish, ask them to fill in the creature\'s secret superpower and favourite snack at the bottom.'
+        ],
+        twist: 'Ask: "If this creature had a grumpy morning, what tiny thing would cheer it up?"',
+        buildSheetHTML: () => `
+          <div class="text-center border-b-2 border-dashed border-ink pb-4 mb-4">
+            <p class="font-display text-xs uppercase tracking-widest text-muted font-bold">Boppa Sketch Lab</p>
+            <h4 class="font-display text-2xl sm:text-3xl font-bold mt-1">Finish the Mystery Creature!</h4>
+            <p class="text-sm font-bold text-muted mt-1">Somebody started drawing this creature and wandered off for lunch. Finish it!</p>
+          </div>
+          <div class="border-2 border-ink rounded-2xl p-4 bg-white flex flex-col items-center justify-center mb-4">
+            <svg viewBox="0 0 400 190" class="w-full max-w-md h-44" fill="none" stroke="#3A322C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Half drawn quirky eyes, wavy top, and one boot -->
+              <circle cx="165" cy="65" r="14" />
+              <circle cx="168" cy="65" r="4" fill="#3A322C" />
+              <circle cx="205" cy="58" r="18" />
+              <circle cx="201" cy="58" r="5" fill="#3A322C" />
+              <path d="M145 50 Q175 20 225 42" />
+              <path d="M145 50 C120 75, 130 115, 155 130" />
+              <path d="M165 132 L165 162 L142 162 C138 152, 152 148, 165 152" />
+            </svg>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-bold">
+            <div class="border-2 border-ink rounded-xl p-3">
+              <p class="text-muted text-xs uppercase">Creature's Name:</p>
+              <p class="mt-2">____________________________</p>
+            </div>
+            <div class="border-2 border-ink rounded-xl p-3">
+              <p class="text-muted text-xs uppercase">Favourite Midnight Snack:</p>
+              <p class="mt-2">____________________________</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'human-hot-dog',
+        title: 'Human Hot Dog (Zero-Effort Sofa Burrito)',
+        tags: {
+          setting: ['indoor'],
+          movement: ['sat'],
+          tiredness: ['fumes', 'slow_mo', 'wired_4pct'],
+          volume: ['whisper', 'normal'],
+          harmony: ['dramatic', 'truce', 'best_mates'],
+          parent: ['loads', 'little'],
+          duration: ['5m', '15m']
+        },
+        printable: false,
+        supplies: ['One blanket or duvet', 'A sofa or rug'],
+        steps: [
+          'Lie the child flat at one end of an open blanket—they are officially the sausage.',
+          'Pretend to squeeze imaginary ketchup, mustard, and crispy onions onto them (gentle finger-taps and silly squelch noises).',
+          'Roll them up snugly into a blanket burrito, give a gentle squeeze to "cook" the hot dog, then unroll them slowly.'
+        ],
+        twist: 'Deep pressure from a snug blanket roll works wonders for nervous systems recovering from a floor meltdown.'
+      },
+      {
+        id: 'sofa-hospital',
+        title: 'Sofa Hospital (You Are the Patient)',
+        tags: {
+          setting: ['indoor'],
+          movement: ['sat'],
+          tiredness: ['fumes', 'wired_4pct', 'slow_mo'],
+          volume: ['whisper', 'normal'],
+          harmony: ['best_mates', 'squabbles'],
+          parent: ['not_much', 'none', 'little'],
+          duration: ['15m', '30m']
+        },
+        printable: false,
+        supplies: ['A sofa for you to lie horizontally on', 'Random toys/spoons as medical tools'],
+        steps: [
+          'Lie completely flat on the sofa and announce you have caught "Invisible Elbow Fever" or "Sudden Horizontalitis".',
+          'Appoint the kids Chief Doctors. Their job is to check your temperature with a wooden spoon, bring you a cushion, and prescribe imaginary medicine.',
+          'You are medically forbidden from standing up until Doctor Kid signs your discharge certificate.'
+        ],
+        twist: 'Kids love being in charge—and you get 15 legitimate minutes with your eyes shut.'
+      },
+      {
+        id: 'museum-of-weird-statues',
+        title: 'The Night Guard & The Sneaky Statues',
+        tags: {
+          setting: ['indoor'],
+          movement: ['active'],
+          tiredness: ['wired_4pct', 'wide_awake'],
+          volume: ['whisper', 'normal'],
+          harmony: ['best_mates', 'squabbles', 'truce'],
+          parent: ['little', 'not_much'],
+          duration: ['15m']
+        },
+        printable: false,
+        supplies: ['Nothing at all (a chair for you is nice)'],
+        steps: [
+          'You sit in a chair as the sleepy Museum Night Guard. Whenever you look away or pretend to snore, the kids creep closer in slow motion.',
+          'The instant you whip your head around, they must freeze as a statue of {character}.',
+          'Try to make them giggle without touching them—anyone who wobbles goes back two steps.'
+        ],
+        twist: 'Play a round where every statue has to pose showing a different big emotion (shocked, proud, sleepy, delighted).'
+      },
+      {
+        id: 'whisper-bomb-defusal',
+        title: 'Secret Spy Laser Corridor',
+        tags: {
+          setting: ['indoor'],
+          movement: ['active'],
+          tiredness: ['wide_awake', 'wired_4pct'],
+          volume: ['whisper'],
+          harmony: ['best_mates', 'truce'],
+          parent: ['little', 'loads'],
+          duration: ['15m', '30m']
+        },
+        printable: false,
+        supplies: ['A roll of masking tape, wool, or toilet paper', 'A hallway'],
+        steps: [
+          'Crisscross strips of masking tape or wool across a hallway at different heights to create "laser beams".',
+          'Tell the kids they are secret agents trying to rescue {secretObject} from the other end without touching a single laser.',
+          'Because lasers are sound-sensitive, the entire mission must happen in dramatic spy whispers.'
+        ],
+        twist: 'Have them crawl through together holding hands so nobody triggers the alarm.'
+      },
+      {
+        id: 'five-minute-freeze-animal',
+        title: '5-Minute Ridiculous Animal Freeze',
+        tags: {
+          setting: ['indoor', 'outdoor'],
+          movement: ['active'],
+          tiredness: ['wide_awake', 'wired_4pct'],
+          volume: ['kitchen', 'stadium', 'normal'],
+          harmony: ['squabbles', 'dramatic', 'best_mates'],
+          parent: ['little', 'loads'],
+          duration: ['5m']
+        },
+        printable: false,
+        supplies: ['Your voice (or 1 song on your phone)'],
+        steps: [
+          'Put on one upbeat song—or just hum/clap a beat for 15 seconds at a time.',
+          'When the sound stops, shout a silly combo like "Freeze like a flamingo eating spaghetti!" or "Freeze like {character}!"',
+          'Play 4 quick rounds and finish right on time for snack or shoes.'
+        ],
+        twist: 'End with "Freeze like a melting ice cream puddle on the floor" to bring everyone\'s heart rate down gently.'
+      },
+      {
+        id: 'nature-colour-palette',
+        title: 'Outdoor Nature Colour Hunt',
+        tags: {
+          setting: ['outdoor'],
+          movement: ['active', 'sat'],
+          tiredness: ['fumes', 'slow_mo', 'wide_awake'],
+          volume: ['whisper', 'normal'],
+          harmony: ['best_mates', 'squabbles', 'truce'],
+          parent: ['little', 'loads', 'not_much'],
+          duration: ['15m', '30m']
+        },
+        printable: true,
+        supplies: ['Printed Colour Palette Sheet (or just point to colours on your jumper)'],
+        steps: [
+          'Head out into the garden, park, or pavement with the Colour Hunt sheet.',
+          'Challenge the kids to find one tiny fallen leaf, petal, pebble, or twig that matches each colour box—without picking living flowers.',
+          'Lay the treasures on top of the matching squares to make a nature rainbow.'
+        ],
+        twist: 'Notice how quiet everyone gets when hunting for the exact shade of moss green or dandelion yellow.',
+        buildSheetHTML: () => `
+          <div class="text-center border-b-2 border-dashed border-ink pb-4 mb-5">
+            <p class="font-display text-xs uppercase tracking-widest text-muted font-bold">Boppa Outdoor Explorer</p>
+            <h4 class="font-display text-2xl sm:text-3xl font-bold mt-1">Nature Colour Treasure Palette</h4>
+            <p class="text-sm font-bold text-muted mt-1">Find one tiny fallen treasure for each square!</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-center font-display font-bold">
+            <div class="border-2 border-ink rounded-2xl p-4 bg-sage/40 min-h-[120px] flex flex-col justify-between">
+              <span>Leafy Green</span>
+              <span class="text-xs font-sans text-muted">Place treasure here</span>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-4 bg-mustard/50 min-h-[120px] flex flex-col justify-between">
+              <span>Sunny Yellow</span>
+              <span class="text-xs font-sans text-muted">Place treasure here</span>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-4 bg-coral/40 min-h-[120px] flex flex-col justify-between">
+              <span>Berry / Brick Red</span>
+              <span class="text-xs font-sans text-muted">Place treasure here</span>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-4 bg-amber-800/20 min-h-[120px] flex flex-col justify-between">
+              <span>Muddy Twig Brown</span>
+              <span class="text-xs font-sans text-muted">Place treasure here</span>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-4 bg-stone-300/60 min-h-[120px] flex flex-col justify-between">
+              <span>Pebble Grey</span>
+              <span class="text-xs font-sans text-muted">Place treasure here</span>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-4 bg-white min-h-[120px] flex flex-col justify-between">
+              <span>Wildcard / Weirdest Find!</span>
+              <span class="text-xs font-sans text-muted">Place treasure here</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'sock-basketball',
+        title: 'Laundry Basket Trick-Shot Championship',
+        tags: {
+          setting: ['indoor'],
+          movement: ['active', 'sat'],
+          tiredness: ['wired_4pct', 'wide_awake', 'fumes'],
+          volume: ['normal', 'kitchen'],
+          harmony: ['squabbles', 'best_mates'],
+          parent: ['not_much', 'little'],
+          duration: ['15m']
+        },
+        printable: false,
+        supplies: ['1 empty laundry basket or big saucepan', '5 pairs of rolled-up socks'],
+        steps: [
+          'Put the laundry basket in the middle of the floor and scatter 5 pairs of rolled-up socks around the room.',
+          'Kids have to score a basket from increasingly silly positions: backwards over the shoulder, eyes shut, or while hopping on one foot.',
+          'You sit on the sofa and award dramatic Olympic scores out of 10.'
+        ],
+        twist: 'Bonus 100 points if they actually put the socks away in the drawer afterwards.'
+      },
+      {
+        id: 'three-word-story',
+        title: 'The Pass-Along Silly Story',
+        tags: {
+          setting: ['indoor', 'outdoor'],
+          movement: ['sat'],
+          tiredness: ['fumes', 'slow_mo'],
+          volume: ['whisper', 'normal'],
+          harmony: ['best_mates', 'dramatic', 'truce'],
+          parent: ['loads', 'little'],
+          duration: ['5m', '15m']
+        },
+        printable: false,
+        supplies: ['Zero props — great in the car, at the table, or in bed'],
+        steps: [
+          'Start a story with one sentence: "One Tuesday morning, {character} woke up and decided to {mission}."',
+          'Go round in a circle where each person adds just ONE sentence (or even just 3 words) to keep the story going.',
+          'Keep steering it toward a happy, absurd ending before snack arrives.'
+        ],
+        twist: 'Let whoever was having a tough moment decide how the hero saves the day.'
+      },
+      {
+        id: 'puddle-shadow-monsters',
+        title: 'Giant Shadow & Stick Orchestra',
+        tags: {
+          setting: ['outdoor'],
+          movement: ['active'],
+          tiredness: ['wide_awake', 'wired_4pct'],
+          volume: ['kitchen', 'stadium'],
+          harmony: ['best_mates', 'squabbles'],
+          parent: ['little', 'loads'],
+          duration: ['15m', '30m']
+        },
+        printable: false,
+        supplies: ['Two sticks each (or wooden spoons in the garden)'],
+        steps: [
+          'Step outside where noise is completely legal! Everyone finds two tapping sticks.',
+          'Play "Copy the Rhythm": you tap a silly beat on a tree trunk, bench, or fence, and they echo it back.',
+          'Take turns being the Conductor—when the Conductor freezes, the whole woodland orchestra goes dead silent.'
+        ],
+        twist: 'End with a slow, quiet heartbeat rhythm on the grass to help everyone wind down.'
+      },
+      {
+        id: 'guess-the-mystery-bag',
+        title: 'What\'s Inside the Mystery Pillowcase?',
+        tags: {
+          setting: ['indoor'],
+          movement: ['sat'],
+          tiredness: ['fumes', 'slow_mo', 'wired_4pct'],
+          volume: ['whisper', 'normal'],
+          harmony: ['best_mates', 'squabbles', 'truce'],
+          parent: ['little', 'not_much'],
+          duration: ['15m']
+        },
+        printable: false,
+        supplies: ['1 pillowcase or tote bag', '5 household objects (whisk, banana, pinecone, Lego brick, sponge)'],
+        steps: [
+          'Secretly pop 5 everyday objects inside a pillowcase while the kids cover their eyes.',
+          'Take turns putting one hand inside without peeking—describe how it feels ("squishy", "spiky", "cold") before guessing what it is.',
+          'Let the kids run round 2 and hide 5 things for YOU to guess.'
+        ],
+        twist: 'Sensory guessing games instantly pull busy brains out of bickering mode and into curiosity.'
+      },
+      {
+        id: 'cloud-spotting-story',
+        title: 'Sky Cinema: Cloud-Spotting',
+        tags: {
+          setting: ['outdoor'],
+          movement: ['sat'],
+          tiredness: ['fumes', 'slow_mo'],
+          volume: ['whisper', 'normal'],
+          harmony: ['dramatic', 'truce', 'best_mates'],
+          parent: ['loads', 'little', 'not_much'],
+          duration: ['5m', '15m']
+        },
+        printable: false,
+        supplies: ['A patch of grass, bench, or dry doorstep', 'A sky with clouds'],
+        steps: [
+          'Lie back or lean against a wall and look up at the sky together for 60 quiet seconds.',
+          'Take turns pointing out clouds that look like {character}, a giant slice of pizza, or a dragon.',
+          'Watch your chosen cloud for two minutes to see what it morphs into next.'
+        ],
+        twist: 'Take three slow "cloud breaths"—breathing in while watching a cloud drift, and blowing gently as if pushing it across the sky.'
+      },
+      {
+        id: 'floor-is-custard',
+        title: 'The Floor Is Warm Custard!',
+        tags: {
+          setting: ['indoor'],
+          movement: ['active'],
+          tiredness: ['wide_awake', 'wired_4pct'],
+          volume: ['kitchen', 'stadium', 'normal'],
+          harmony: ['best_mates', 'squabbles'],
+          parent: ['not_much', 'little'],
+          duration: ['15m']
+        },
+        printable: false,
+        supplies: ['Cushions, tea towels, or a couple of magazines'],
+        steps: [
+          'Instead of lava, announce the living room carpet has turned into thick, wobbly banana custard.',
+          'Kids have to cross from the sofa to the kitchen doorway using only 3 cushion "islands" that they pick up and pass forward.',
+          'If a foot touches the custard, they have to do 3 silly custard-wobbles before continuing.'
+        ],
+        twist: 'Remind them they have to pass the cushions to each other so nobody gets stranded on a biscuit island.'
+      },
+      {
+        id: 'tin-foil-sculpture',
+        title: '5-Minute Tin-Foil Monster Challenge',
+        tags: {
+          setting: ['indoor'],
+          movement: ['sat'],
+          tiredness: ['fumes', 'wired_4pct', 'slow_mo'],
+          volume: ['whisper', 'normal'],
+          harmony: ['best_mates', 'truce', 'dramatic'],
+          parent: ['none', 'not_much', 'little'],
+          duration: ['5m', '15m']
+        },
+        printable: false,
+        supplies: ['One square of kitchen tin foil per child'],
+        steps: [
+          'Tear off one sheet of kitchen foil for each child (zero glue, zero scissors, zero mess).',
+          'Challenge them to scrunch, twist, and pinch the foil into {character}—or a miniature trophy.',
+          'Display the shiny sculptures on the windowsill like an art gallery.'
+        ],
+        twist: 'Scrunching foil is surprisingly satisfying for little hands holding onto frustration.'
+      },
+      {
+        id: 'boppa-emotion-quest-map',
+        title: 'Boppa\'s Silly Adventure & Mood Map',
+        tags: {
+          setting: ['indoor'],
+          movement: ['sat'],
+          tiredness: ['fumes', 'slow_mo'],
+          volume: ['whisper', 'normal'],
+          harmony: ['dramatic', 'truce', 'best_mates'],
+          parent: ['loads', 'little'],
+          duration: ['15m', '30m']
+        },
+        printable: true,
+        supplies: ['Printed Quest Map below', 'A coin, button, or small toy to move along the path'],
+        steps: [
+          'Print the Boppa Adventure Map and pick a tiny toy or button as your explorer.',
+          'Move step-by-step from "Grumpy Swamp" to "Cosy Tea Mountain", doing the silly action written in each stepping stone.',
+          'Let the kids colour in the map afterwards.'
+        ],
+        twist: 'A gentle, playful way to help a child climb out of a strop without lecturing them.',
+        buildSheetHTML: () => `
+          <div class="text-center border-b-2 border-dashed border-ink pb-4 mb-5">
+            <p class="font-display text-xs uppercase tracking-widest text-muted font-bold">Boppa Mindfulness &amp; Play</p>
+            <h4 class="font-display text-2xl sm:text-3xl font-bold mt-1">The Great Mood-Reset Adventure Map</h4>
+            <p class="text-sm font-bold text-muted mt-1">Move your button from Start to Finish and complete each stepping stone!</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm font-bold">
+            <div class="border-2 border-ink rounded-2xl p-3.5 bg-coral/25">
+              <span class="font-display text-base block mb-1">1. Start: Wobble Bog</span>
+              <p>Shake your arms and legs like jelly for 5 seconds!</p>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-3.5 bg-sky/25">
+              <span class="font-display text-base block mb-1">2. Dragon Breath Cave</span>
+              <p>Breathe in through your nose and blow out fiery dragon air 3 times.</p>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-3.5 bg-mustard/30">
+              <span class="font-display text-base block mb-1">3. Tickle Bridge</span>
+              <p>Make the silliest face you possibly can at someone nearby.</p>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-3.5 bg-lavender/30">
+              <span class="font-display text-base block mb-1">4. Whispering Woods</span>
+              <p>Whisper one thing you're looking forward to eating today.</p>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-3.5 bg-sage/30">
+              <span class="font-display text-base block mb-1">5. Giant Stretch Hill</span>
+              <p>Reach your fingers as high as the ceiling, then flop down loose.</p>
+            </div>
+            <div class="border-2 border-ink rounded-2xl p-3.5 bg-mustard/50">
+              <span class="font-display text-base block mb-1">6. Finish: Cosy Camp!</span>
+              <p>Draw a tiny flag here to celebrate completing the quest!</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'outdoor-stadium-obstacle',
+        title: '60-Second Back-Garden Olympics',
+        tags: {
+          setting: ['outdoor'],
+          movement: ['active'],
+          tiredness: ['wide_awake', 'wired_4pct'],
+          volume: ['stadium', 'kitchen'],
+          harmony: ['best_mates', 'squabbles'],
+          parent: ['little', 'loads', 'not_much'],
+          duration: ['15m', '30m']
+        },
+        printable: false,
+        supplies: ['Whatever is outside (a jumper, a stick, a wall, a patch of grass)'],
+        steps: [
+          'Set up 3 quick stations: (1) Hop round the jumper 3 times, (2) Balance a stick on your palm to the fence, (3) Do 5 giant frog jumps back.',
+          'Time each kid with your phone stopwatch—they are only racing their OWN personal best time.',
+          'Commentate loudly like a sports announcer if you have the energy, or just hold the stopwatch from a garden chair.'
+        ],
+        twist: 'Racing their own stopwatch completely removes sibling arguments about who won.'
+      }
+    ];
+
+
+    // 4. Application State (with smart defaults pre-selected)
+    const state = {
+      filters: {
+        setting: 'indoor',
+        movement: 'sat',
+        tiredness: 'fumes',
+        volume: 'normal',
+        harmony: 'best_mates',
+        parent: 'little',
+        duration: '15m'
+      },
+      noPrinter: false,
+      lastActivityId: null,
+      currentPromptSummary: ''
+    };
+
+
+    // 5. DOM References
+    const filterGroups = document.querySelectorAll('[data-filter-group]');
+    const btnSurprise = document.getElementById('btn-surprise');
+    const btnNoPrinter = document.getElementById('btn-no-printer');
+    const noPrinterIcon = document.getElementById('no-printer-icon');
+    const noPrinterLabel = document.getElementById('no-printer-label');
+    const btnGenerate = document.getElementById('btn-generate');
+    const btnShuffle = document.getElementById('btn-shuffle');
+    const btnPrintSheet = document.getElementById('btn-print-sheet');
+    const btnCopyPrompt = document.getElementById('btn-copy-prompt');
+    const btnBackTop = document.getElementById('btn-back-top');
+
+
+    const resultSection = document.getElementById('result-section');
+    const resultCard = document.getElementById('result-card');
+    const matchNote = document.getElementById('match-note');
+    const matchNoteText = document.getElementById('match-note-text');
+    const resultBadges = document.getElementById('result-badges');
+    const resultTitle = document.getElementById('result-title');
+    const resultSupplies = document.getElementById('result-supplies');
+    const resultTwist = document.getElementById('result-twist');
+    const resultSteps = document.getElementById('result-steps');
+    const printableWrapper = document.getElementById('printable-wrapper');
+    const printOnlySheet = document.getElementById('print-only-sheet');
+
+
+    // 6. Helper: Toast Notification
+    let toastTimer = null;
+    function showToast(message, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+
+    // 7. Sync Pill Selection Styling
+    function renderFilterUI() {
+      filterGroups.forEach((groupEl) => {
+        const groupName = groupEl.getAttribute('data-filter-group');
+        const selectedVal = state.filters[groupName];
+        const buttons = groupEl.querySelectorAll('button[data-value]');
+
+
+        buttons.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-value') === selectedVal;
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+
+
+          // Reset background classes
+          btn.classList.remove('bg-sage', 'bg-mustard', 'bg-paper', 'ring-2', 'ring-ink');
+          if (isSelected) {
+            btn.classList.add('bg-sage');
+          } else {
+            btn.classList.add('bg-paper');
+          }
+        });
+      });
+
+
+      // Update No-Printer toggle button
+      btnNoPrinter.setAttribute('aria-pressed', state.noPrinter ? 'true' : 'false');
+      if (state.noPrinter) {
+        btnNoPrinter.classList.remove('bg-paper');
+        btnNoPrinter.classList.add('bg-sky');
+        noPrinterIcon.textContent = '✂️';
+        noPrinterLabel.textContent = 'No Printer / No Scissors (ON)';
+      } else {
+        btnNoPrinter.classList.remove('bg-sky');
+        btnNoPrinter.classList.add('bg-paper');
+        noPrinterIcon.textContent = '🖨️';
+        noPrinterLabel.textContent = 'Printer OK (Sheets Included)';
+      }
+    }
+
+
+    // 8. Wire up Filter Pill Clicks
+    filterGroups.forEach((groupEl) => {
+      const groupName = groupEl.getAttribute('data-filter-group');
+      groupEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-value]');
+        if (!btn) return;
+        state.filters[groupName] = btn.getAttribute('data-value');
+        renderFilterUI();
+      });
+    });
+
+
+    // 9. Toggle No Printer / No Scissors
+    btnNoPrinter.addEventListener('click', () => {
+      state.noPrinter = !state.noPrinter;
+      renderFilterUI();
+      showToast(
+        state.noPrinter
+          ? 'No-printer mode on: zero scissors or ink required!'
+          : 'Printable activity sheets re-enabled!',
+        state.noPrinter ? '✂️' : '🖨️'
+      );
+    });
+
+
+    // 10. Scoring & Matching Engine
+    function scoreActivity(activity) {
+      let score = 0;
+      const f = state.filters;
+
+
+      // Hard preference on setting (indoor vs outdoor)
+      if (activity.tags.setting.includes(f.setting)) {
+        score += 10;
+      } else {
+        score -= 12;
+      }
+
+
+      // Movement vibe
+      if (activity.tags.movement.includes(f.movement)) {
+        score += 5;
+      }
+
+
+      // Tiredness, Volume, Harmony, Parent Interaction, Duration
+      if (activity.tags.tiredness.includes(f.tiredness)) score += 3;
+      if (activity.tags.volume.includes(f.volume)) score += 3;
+      if (activity.tags.harmony.includes(f.harmony)) score += 3;
+      if (activity.tags.parent.includes(f.parent)) score += 4;
+      if (activity.tags.duration.includes(f.duration)) score += 3;
+
+
+      // Avoid repeating the exact same activity twice in a row when shuffling
+      if (activity.id === state.lastActivityId) {
+        score -= 6;
+      }
+
+
+      // Add tiny random jitter so ties shuffle naturally
+      score += Math.random() * 2.2;
+      return score;
+    }
+
+
+    function generateActivity(isSurprise = false) {
+      // Filter out printables if "No Printer / No Scissors" is active
+      let pool = ACTIVITIES.filter((act) => !(state.noPrinter && act.printable));
+      if (pool.length === 0) pool = ACTIVITIES;
+
+
+      // Score all eligible activities
+      const ranked = pool
+        .map((act) => ({ act, score: scoreActivity(act) }))
+        .sort((a, b) => b.score - a.score);
+
+
+      const best = ranked[0].act;
+      const bestScore = ranked[0].score;
+      state.lastActivityId = best.id;
+
+
+      // Show cheeky fallback note if the user picked an ultra-specific rare combo
+      if (!isSurprise && bestScore < 21) {
+        matchNote.classList.remove('hidden');
+        matchNoteText.textContent =
+          'Closest match for your exact chaos level (we kept it realistic for your energy!):';
+      } else if (isSurprise) {
+        matchNote.classList.remove('hidden');
+        matchNoteText.textContent = '🎲 Surprise combo rolled! Here is your bespoke Boppa mission:';
+      } else {
+        matchNote.classList.add('hidden');
+      }
+
+
+      renderActivityResult(best);
+    }
+
+
+    // 11. Render Selected Activity into Output Card
+    function renderActivityResult(activity) {
+      const resolvedTitle = applyRemixTokens(activity.title);
+      const resolvedTwist = applyRemixTokens(activity.twist);
+      const resolvedSteps = activity.steps.map((s) => applyRemixTokens(s));
+      const resolvedSupplies = activity.supplies.map((s) => applyRemixTokens(s));
+
+
+      // Badges
+      const settingLabel = FILTER_LABELS.setting[state.filters.setting];
+      const durationLabel = FILTER_LABELS.duration[state.filters.duration].split(' (')[0];
+      const parentShort = FILTER_LABELS.parent[state.filters.parent].split(' —')[0];
+
+
+      const badgeItems = [
+        { text: settingLabel, bg: 'bg-sky/40' },
+        { text: `⏱️ ${durationLabel}`, bg: 'bg-mustard/50' },
+        { text: `Parent effort: ${parentShort}`, bg: 'bg-sage/45' }
+      ];
+      if (activity.printable) {
+        badgeItems.push({ text: '🖨️ Includes Printable Sheet', bg: 'bg-coral/45' });
+      }
+
+
+      resultBadges.innerHTML = badgeItems
+        .map(
+          (b) =>
+            `<span class="${b.bg} border-2 border-ink rounded-full px-3 py-0.5 text-xs font-extrabold">${b.text}</span>`
+        )
+        .join('');
+
+
+      resultTitle.textContent = resolvedTitle;
+
+
+      resultSupplies.innerHTML = resolvedSupplies
+        .map((item) => `<li>${item}</li>`)
+        .join('');
+
+
+      resultTwist.textContent = resolvedTwist;
+
+
+      resultSteps.innerHTML = resolvedSteps
+        .map(
+          (step, idx) => `
+          <li class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-mustard border-2 border-ink font-display font-bold text-sm inline-flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <span>${step}</span>
+          </li>`
+        )
+        .join('');
+
+
+      // Printable Activity Sheet section
+      if (activity.printable && typeof activity.buildSheetHTML === 'function') {
+        printableWrapper.classList.remove('hidden');
+        printOnlySheet.innerHTML = activity.buildSheetHTML(resolvedTitle);
+      } else {
+        printableWrapper.classList.add('hidden');
+        printOnlySheet.innerHTML = '';
+      }
+
+
+      // Reveal & re-trigger subtle pop animation
+      resultSection.classList.remove('hidden');
+      resultCard.classList.remove('animate-pop');
+      void resultCard.offsetWidth; // trigger reflow
+      resultCard.classList.add('animate-pop');
+
+
+      // Smooth scroll into view
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+
+    // 12. Surprise Us! Randomizer
+    btnSurprise.addEventListener('click', () => {
+      Object.keys(FILTER_LABELS).forEach((group) => {
+        const keys = Object.keys(FILTER_LABELS[group]);
+        state.filters[group] = pickRandom(keys);
+      });
+      renderFilterUI();
+      generateActivity(true);
+    });
+
+
+    // 13. Primary Generate & Shuffle Buttons
+    btnGenerate.addEventListener('click', () => generateActivity(false));
+    btnShuffle.addEventListener('click', () => generateActivity(false));
+
+
+    // 14. Print Sheet Action
+    btnPrintSheet.addEventListener('click', () => {
+      try {
+        window.print();
+      } catch (err) {
+        showToast('Use your browser Print menu (Ctrl/Cmd + P) to print the sheet!', '🖨️');
+      }
+    });
+
+
+    // 15. Copy Custom AI Prompt (Zero-cost bridge to Gemini/ChatGPT)
+    btnCopyPrompt.addEventListener('click', () => {
+      const f = state.filters;
+      const printerLine = state.noPrinter
+        ? 'Strictly NO printer, NO scissors, and NO messy craft supplies—only everyday things already lying around.'
+        : 'You can include either a zero-prep game OR a simple sketch/printable prompt idea.';
+
+
+      const customPrompt = [
+        'Act as Boppa from Boppa World: warm, gentle, funny, empathetic, and zero-guilt.',
+        'Invent 1 screen-light family activity (and a quick calm/connection twist) tailored to these exact real-life constraints:',
+        `- Setting: ${FILTER_LABELS.setting[f.setting]}`,
+        `- Movement vibe: ${FILTER_LABELS.movement[f.movement]}`,
+        `- Tiredness levels: ${FILTER_LABELS.tiredness[f.tiredness]}`,
+        `- Volume level: ${FILTER_LABELS.volume[f.volume]}`,
+        `- How everyone is getting along: ${FILTER_LABELS.harmony[f.harmony]}`,
+        `- Parent interaction bandwidth: ${FILTER_LABELS.parent[f.parent]}`,
+        `- Countdown clock / duration: ${FILTER_LABELS.duration[f.duration]}`,
+        `- Supplies rule: ${printerLine}`,
+        'Keep instructions short, witty, and doable in 30 seconds of setup.'
+      ].join('\n');
+
+
+      const helper = document.getElementById('clipboard-helper');
+      helper.value = customPrompt;
+      helper.classList.remove('sr-only');
+      helper.select();
+      helper.setSelectionRange(0, 99999);
+
+
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (e) {
+        copied = false;
+      }
+      helper.classList.add('sr-only');
+
+
+      if (copied) {
+        showToast('Boppa prompt copied! Paste into Gemini or ChatGPT anytime.', '📋');
+      } else {
+        showToast('Ready! Select and copy your prompt.', '📋');
+      }
+    });
+
+
+    // 16. Back to top filters
+    btnBackTop.addEventListener('click', () => {
+      document.getElementById('filters-section').scrollIntoView({ behavior: 'smooth' });
+    });
+
+
+    // Initialize UI on load
+    renderFilterUI();
+  </script>
+</body>
+</html>
+```
